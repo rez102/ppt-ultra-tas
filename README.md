@@ -1,12 +1,23 @@
 # Puyo Puyo Tetris / Puyo Puyo Tetris 2 Ultra TAS
 
-| Game | Score | TAS file | Playback |
-|---|---:|---|---|
-| Puyo Puyo Tetris (Steam) | 302,996 | [`ppt1/CE24`](ppt1/CE24) | [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas): `ppt-tas.exe < ppt1/CE24` |
-| Puyo Puyo Tetris 2 (Steam) | 315,575 | [`ppt2/215051D7`](ppt2/215051D7) | [`ppt2-player/`](ppt2-player/) |
+## Puyo Puyo Tetris (PPT1)
+- **Seed**: `CE24`
+- **Score**: `312,255`
+- **TAS file**: `PPT1-CE24-312255.tas`
+
+Play back with [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas):
+
+```cmd
+ppt-tas.exe < PPT1-CE24-312255.tas
+```
+
+## Puyo Puyo Tetris 2 (PPT2)
+- **Seeds (tied)**: `2ED822F2`, `44EAB4AB`, `7D237B80`
+- **Score**: `322,989`
+- **TAS files**:
+  - `PPT2-2ED822F2-322989.tas`
+  - `PPT2-44EAB4AB-322989.tas`
+  - `PPT2-7D237B80-322989.tas`
 
 ## Credits
-
-Routes were found with a custom search built on the perfect-clear databases and scoring model of
-[MinusKelvin/ultra-tas](https://github.com/MinusKelvin/ultra-tas).
-TAS file format from [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas).
+Based on [MinusKelvin/ultra-tas](https://github.com/MinusKelvin/ultra-tas) and [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas).
