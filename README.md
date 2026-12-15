@@ -2,8 +2,8 @@
 
 | Game | Score | TAS file | Playback |
 |---|---:|---|---|
-| Puyo Puyo Tetris (Steam) | 296,362 | [`ppt1/8CE4`](ppt1/8CE4) | [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas): `ppt-tas.exe < ppt1/8CE4` |
-| Puyo Puyo Tetris 2 (Steam) | 312,120 | [`ppt2/136C49CD`](ppt2/136C49CD) | [`ppt2-player/`](ppt2-player/) |
+| Puyo Puyo Tetris (Steam) | 302,996 | [`ppt1/CE24`](ppt1/CE24) | [MinusKelvin/ppt-tas](https://github.com/MinusKelvin/ppt-tas): `ppt-tas.exe < ppt1/CE24` |
+| Puyo Puyo Tetris 2 (Steam) | 315,575 | [`ppt2/215051D7`](ppt2/215051D7) | [`ppt2-player/`](ppt2-player/) |
 
 ## Credits
 
