@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <array>
 #include <charconv>
+#include <cctype>
+#include <string_view>
 #include <cstdint>
 #include <istream>
 #include <stdexcept>
@@ -16,18 +18,29 @@ inline void require(bool ok, string message) {
     if (!ok) throw runtime_error(message);
 }
 
+inline uint64_t draw(uint32_t& state) {
+    uint64_t value=uint64_t(state)*0x5851F42D4C957F2DULL+1;
+    state=(value>>32)&0x7fffffff;
+    return value;
+}
+
 inline void bag(uint32_t& seed,uint32_t* out) {
     for(int i=0;i<7;++i) out[i]=i;
     for(int i=0;i<7;++i) {
-        uint64_t t=uint64_t(seed)*0x5851F42D4C957F2DULL+1;
-        seed=(t>>32)&0x7fffffff;
+        uint64_t t=draw(seed);
         swap(out[i],out[i+t%(7-i)]);
     }
 }
-inline BagPair generate(uint32_t& seed) {
+
+inline BagPair generateSolo(uint32_t& seed) {
+    require(seed<0x80000000u,"Invalid solo replay seed");
+    // The color buffer consumes five draws and three shuffles of 656 draws.
+    for(int i=0;i<1973;++i) draw(seed);
     BagPair out{};
     bag(seed,out.data());
     bag(seed,out.data()+7);
+    // Only the first two of nine bags survive. One more draw seeds Think.
+    for(int i=0;i<7*7+1;++i) draw(seed);
     return out;
 }
 inline void slide(BagPair& pair,uint32_t& seed){
@@ -56,9 +69,10 @@ inline Movie parse(istream& in) {
         if(auto comment=line.find_first_of("#;");comment!=string::npos) line.erase(comment);
         line.erase(remove_if(line.begin(),line.end(),[](unsigned char c){return isspace(c);}),line.end());
         if(row==1) {
-            if(line.starts_with("0x") || line.starts_with("0X")) line.erase(0,2);
+            require(line.starts_with("PPT2-SOLO-V1:"),"Expected PPT2-SOLO-V1: followed by a replay seed. Old movies are incompatible.");
+            line.erase(0,string_view("PPT2-SOLO-V1:").size());
             m.seed=number(line,16);
-            require(m.seed<0x80000000u,"PPT2 needs a 31-bit hex state");
+            require(m.seed<0x80000000u,"PPT2 needs a 31-bit hex replay seed");
             continue;
         }
         if(line.empty()) continue;

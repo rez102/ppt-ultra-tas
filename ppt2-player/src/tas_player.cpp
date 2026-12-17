@@ -94,8 +94,8 @@ bool loadMovie() {
         g_movie = parse(in);
     } catch (const std::exception& e) { logf("movie parse error: %s", e.what()); return false; }
     g_seed = g_movie.seed;
-    g_pair = generate(g_seed);
-    logf("movie seed=0x%08X frames=%zu pieces=%s", g_movie.seed, g_movie.frames.size(), names(g_pair).c_str());
+    g_pair = generateSolo(g_seed);
+    logf("replay seed=0x%08X frames=%zu pieces=%s", g_movie.seed, g_movie.frames.size(), names(g_pair).c_str());
     return true;
 }
 

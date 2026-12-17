@@ -1,6 +1,6 @@
 # ppt2-player
 
-Frame-exact TAS playback for Puyo Puyo Tetris 2 (Steam), offline 1P Ultra.
+TAS playback for Puyo Puyo Tetris 2 (Steam), offline 1P Ultra.
 A DLL injected into the game hooks `XInputGetState` and returns the TAS input for each game frame.
 
 ## Requirements
@@ -22,15 +22,21 @@ Result log: `%TEMP%\ppt2_tas_player.log`
 
 ## TAS file format
 
-- Line 1: 31-bit RNG state (hex) before the first bag shuffle. Pieces are consecutive 7-bags from it.
+- Line 1 must contain a 31-bit hexadecimal replay seed with a version prefix, e.g. `PPT2-SOLO-V1:08DBC194`. Old raw-state movies are rejected.
 - Then one line per frame: `_` none, `<` `>` move, `D` hard drop, `v` soft drop, `L` `R` rotate
   CCW/CW, `H` hold. Combinations like `<R` are allowed; `_ 7` repeats a line.
-- Line *n* is the input for the frame in which the Ultra clock becomes *n*. First input at clock 6.
+- The first expanded input after the header applies at clock 1. The example starts with five idle frames.
 
-`examples/ops_test.tas` uses every input type.
+`examples/ops_test.tas` is an input-format example. End-to-end playback on this seed is unverified.
 
 ## Notes
 
 - At Ultra start the DLL sets the piece queue and RNG from the TAS seed, and stops if they ever differ.
 - The game still saves the TAS result locally. Back up `data.bin` and `datachk.bin` in
   `%LOCALAPPDATA%\PuyoPuyoTetris2\<SteamID>\` before playing and restore them afterwards.
+
+## RNG verification
+
+The player advances the replay seed by 1,973 draws before building the first two bags. It advances another 50 draws after these bags to obtain the player state at draw 2,037. Each refill then uses seven draws. The DLL writes the queue and player state at startup. It does not reproduce menu timing or set the saved replay metadata.
+
+Run `g++ -std=c++20 tests.cpp -o tests` and run the resulting executable from this directory. The test checks a recorded solo replay, bag refills, and rejection of the old file format. Rebuild the DLL with `build.cmd` before playback.
