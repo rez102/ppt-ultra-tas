@@ -22,21 +22,15 @@ Result log: `%TEMP%\ppt2_tas_player.log`
 
 ## TAS file format
 
-- Line 1 must contain a 31-bit hexadecimal replay seed with a version prefix, e.g. `PPT2-SOLO-V1:08DBC194`. Old raw-state movies are rejected.
-- Then one line per frame: `_` none, `<` `>` move, `D` hard drop, `v` soft drop, `L` `R` rotate
-  CCW/CW, `H` hold. Combinations like `<R` are allowed; `_ 7` repeats a line.
-- The first expanded input after the header applies at clock 1. The example starts with five idle frames.
+- Line 1: `PPT2-SOLO-V1:` followed by the 31-bit replay seed in hexadecimal, e.g. `PPT2-SOLO-V1:08DBC194`.
+- Each subsequent line gives the input for one frame, starting at frame 1 of the Ultra timer.
+- `_` no input, `<` / `>` left / right, `D` hard drop, `V` soft drop, `L` / `R` counterclockwise / clockwise rotation, `H` hold.
+- Combine inputs on the same line (`<R`) or add a frame count (`_ 7` for seven idle frames).
 
-`examples/ops_test.tas` is an input-format example. End-to-end playback on this seed is unverified.
+See [ops_test.tas](examples/ops_test.tas) for a format example. Full playback of this example is unverified.
 
 ## Notes
 
-- At Ultra start the DLL sets the piece queue and RNG from the TAS seed, and stops if they ever differ.
-- The game still saves the TAS result locally. Back up `data.bin` and `datachk.bin` in
+- The player initializes the piece queue and random number generator from the replay seed when Ultra starts. Playback stops if either falls out of sync.
+- The game saves results locally. Back up `data.bin` and `datachk.bin` in
   `%LOCALAPPDATA%\PuyoPuyoTetris2\<SteamID>\` before playing and restore them afterwards.
-
-## RNG verification
-
-The player advances the replay seed by 1,973 draws before building the first two bags. It advances another 50 draws after these bags to obtain the player state at draw 2,037. Each refill then uses seven draws. The DLL writes the queue and player state at startup. It does not reproduce menu timing or set the saved replay metadata.
-
-Run `g++ -std=c++20 tests.cpp -o tests` and run the resulting executable from this directory. The test checks a recorded solo replay, bag refills, and rejection of the old file format. Rebuild the DLL with `build.cmd` before playback.
